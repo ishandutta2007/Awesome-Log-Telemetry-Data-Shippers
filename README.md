@@ -1,9 +1,19 @@
-# Awesome-Log-Telemetry-Data-Shippers
+<p align="center">
+  <img src="assets/banner.svg" alt="Awesome Log and Telemetry Data Shippers Banner - Curated SaaS Platforms and Open-Source Agents" width="100%" />
+</p>
 
-## Top Log & Telemetry Data Shippers Ecosystem
+<p align="center">
+  <a href="https://github.com/ishandutta2007/Awesome-Awesome-Awesome"><img src="https://img.shields.io/badge/Awesome-%E2%9C%94-blueviolet?style=flat-square&logo=github" alt="Awesome"/></a>
+  <a href="https://discord.gg/jc4xtF58Ve"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
+  <a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow" /></a>
+</p>
 
-**Curated List of SaaS Products & Open-Source GitHub Projects**  
-*Focused on Agent-Based Collection, Pipeline Routing & Self-Hosted Forwarders*  
+# 🚀 Awesome Log & Telemetry Data Shippers
+
+## 📡 Top Log & Telemetry Data Shippers, Agents & Observability Pipelines Ecosystem
+
+**Curated List of SaaS Telemetry Platforms & Open-Source Log Shippers**  
+*Focused on Agent-Based Collection, Pipeline Routing, OpenTelemetry (OTLP) & Self-Hosted Forwarders*  
 **Last updated: March 2026**
 
 This repository tracks notable **SaaS platforms** and **open-source projects** for **Log & Telemetry Data Shippers**. These tools run as agents or aggregators on your infrastructure—reading log files, Windows events, metrics, and network traffic, then shipping that data to Elasticsearch, Splunk, Datadog, or any other backend. They are the first mile of observability: without them, telemetry never leaves the host.
@@ -14,55 +24,64 @@ This repository tracks notable **SaaS platforms** and **open-source projects** f
 
 Contributions welcome! Open a PR to add/update entries. Keep descriptions factual and link to official sites.
 
-## Table of Contents
-- [SaaS/Hosted Platforms](#saas-hosted-platforms)
-- [Open-Source GitHub Projects](#open-source-github-projects)
-- [How to Contribute](#how-to-contribute)
-- [Disclaimer](#disclaimer)
+## 📑 Table of Contents
+- [📊 Sector Overview & Market Dynamics](#-sector-overview--market-dynamics)
+- [☁️ SaaS/Hosted Platforms](#️-saashosted-platforms)
+- [🛠️ Open-Source GitHub Projects](#️-open-source-github-projects)
+- [🤝 How to Contribute](#-how-to-contribute)
+- [⚠️ Disclaimer](#️-disclaimer)
+- [📈 Star History](#-star-history)
+- [💖 Support](#-support)
 
-## SaaS/Hosted Platforms
+## 📊 Sector Overview & Market Dynamics
 
-- **[Mezmo](https://www.mezmo.com/)**  
-  **Telemetry pipeline platform with API-first control**—programmatic control over the entire Mezmo platform, from sending and querying log data to building and managing telemetry pipelines to administering your organization at scale [citation:21]. **API capabilities**: ingest logs and metrics, configure processors and pipeline nodes for real-time data transformation, set up alerts and exclusion rules, export or archive logs for long-term storage and compliance, and manage accounts, members, and API keys across your enterprise [citation:21]. **Authentication**: key-based with `Authorization: Token <your_token>` header; supports service accounts, enterprise service accounts, personal access keys, and scoped access [citation:21]. **Debug headers**: `x-auth-*` headers describe what the system understood about the subject making the request [citation:21]. **Best for**: teams wanting programmatic control over telemetry pipelines and log management—accepting that it is a commercial platform, not a self-hosted shipper.
+The global log management and observability telemetry pipeline market is estimated at **$4.5B–$6B+ annually** and growing rapidly as enterprises seek to control surging log and metric volumes. The sector is **moderately fragmented**: open-source shippers (Beats, Fluent Bit, Vector, OpenTelemetry Collector) dominate the edge collection layer, while commercial pipeline platforms (Cribl, Mezmo, Edge Delta, BindPlane) compete on centralized routing, cost reduction, and fleet management.
 
-- **[BindPlane](https://bindplane.com/)**  
-  **Observability pipeline management with CLI-driven control**—comprehensive CLI for managing collectors, resources, configurations, users, and organizations [citation:22]. **Key commands**: `bindplane get` for listing collectors/configurations, `bindplane apply` for idempotent upserts from YAML files, `bindplane delete` for removing resources, `bindplane update` for version updates, `bindplane sync` for agent versions, `bindplane upload` for agent upgrades [citation:22]. **Migration**: converts Splunk Universal Forwarder `inputs.conf` and `outputs.conf` into Bindplane configurations [citation:22]. **User management**: `bindplane add user`, `bindplane user set-project-role` for admin/user/viewer roles [citation:22]. **Best for**: teams wanting centralized, CLI-driven management of observability collectors and pipelines—accepting that it is a management layer, not the collector itself.
+## ☁️ SaaS/Hosted Platforms
 
-- **[Edge Delta](https://edgedelta.com/)**  
-  **AI-assisted telemetry investigation with Agent Skills**—SKILL.md modules that drop into Claude Code, Cursor, or Copilot to teach the AI agent how to investigate your telemetry through the `edx` CLI [citation:23]. **Skill modules**: `ed-logs` (log search with CQL and volume graphs), `ed-patterns` (log patterns and anomaly/sentiment analysis), `ed-metrics` (metric discovery and aggregation), `ed-traces` (distributed traces and service map), `ed-events` (anomalies, monitor alerts, Kubernetes events), `ed-monitors` (create and resolve monitors), `ed-pipelines` (fleet management, config changes, live capture), `ed-investigate` (cross-signal incident investigation), `ed-ai-teammate` (AI Teammate integration) [citation:23]. **Installation**: `go install github.com/edgedelta/edx@latest`, then `edx auth login` (OAuth) or `--token` with `--org-id` for CI; `edx skills install` auto-detects Claude Code, Cursor, or Copilot [citation:23]. **Best for**: teams wanting AI-agent-driven incident investigation over production telemetry—accepting that it is a commercial platform with agent skills as the interface.
+| Platform | Description & Best For | Pricing | Free Tier Limit | Company Size (Revenue / Valuation) |
+| :--- | :--- | :--- | :--- | :--- |
+| **[Cribl Stream](https://cribl.io/)** | **Data pipelining engine for routing and processing IT and security data**—80+ integrations, Packs, visual pipeline authoring, and hybrid/SaaS deployment. **Best for**: organizations wanting to control and route telemetry across destinations without adding agents. | $0.27–$0.32/GB (Cribl Cloud) | Up to 1 TB/day throughput, unlimited pipelines | $3.5B valuation ($300M+ ARR) |
+| **[Sumo Logic Collector](https://www.sumologic.com/)** | **Installed collector for Sumo Logic with configurable internal processes**—granular tuning via `collector.properties` for Windows, Syslog, and multiline logs. **Best for**: Sumo Logic customers wanting on-premises log collection with granular pipeline configuration. | ~$0.15–$0.36/credit (consumption-based) | 20 daily credits, up to 3 users, 7-day log retention | $1.7B acquisition ($300.7M rev) |
+| **[Mezmo](https://www.mezmo.com/)** | **Telemetry pipeline platform with API-first control**—programmatic control over sending/querying logs, building pipelines, and managing organizations at scale. **Best for**: teams wanting programmatic control over telemetry pipelines and log management. | ~$0.20/GB ingested + ~$0.20/GB/mo retained | Free trial (custom volume evaluation, no CC required) | ~$393M est. valuation ($110M+ raised) |
+| **[Edge Delta](https://edgedelta.com/)** | **AI-assisted telemetry investigation with Agent Skills**—`SKILL.md` modules for Claude Code, Cursor, or Copilot via `edx` CLI for logs, metrics, traces, and RCA. **Best for**: teams wanting AI-agent-driven incident investigation over production telemetry. | Starts at $20/mo (Pro) | 14-day free trial (Hobby, limited AI/trial credits, no CC required) | ~$315M+ est. valuation ($8.3M–$27M ARR) |
+| **[BindPlane](https://bindplane.com/)** | **Observability pipeline management with CLI-driven control**—comprehensive CLI (`bindplane get`, `apply`, `sync`) and Splunk UF config migration. **Best for**: teams wanting centralized, CLI-driven management of OpenTelemetry collectors and pipelines. | Starts at $299/mo (Growth) | Up to 10 collectors, 100 GB/day telemetry, unlimited users | ~$4.5M est. ARR ($32.4M raised) |
 
-- **[Cribl Stream](https://cribl.io/)**  
-  **Data pipelining engine for routing and processing IT and security data**—route, reduce, reformat, enrich, or shape data from any source to any destination [citation:27]. **Architecture**: scales from laptop to 100s of nodes and 10,000s of cores; highly parallelizable and performant platform built for extensibility [citation:27]. **Deployment options**: Linux binaries, Docker containers, Helm charts for Kubernetes; Cribl.Cloud SaaS; hybrid deployment with Leader/Control plane in the cloud and workers handling data processing [citation:27]. **Integrations**: 80+ source/destination integrations out of the box, now with Packs for faster onboarding and sharing; native protocol support for leading sources and destinations of logs, metrics, and traces [citation:27]. **Data processing**: 30+ out-of-the-box Functions for arbitrary data transformations, securing and enrichment; 40+ built-in C. function methods for finer processing; IDE-like experience with auto-complete and typeahead; built-in JavaScript expression editor with live result preview; built-in Regex editor with live match and capture group preview; native Grok pattern support; JSON Schema validation support; lookup tables with exact, Regex, and CIDR support; GeoIP enrichment using Maxmind binary databases [citation:27]. **Monitoring**: dataflow visualizations provide Birds Eye View of all sources, routes, pipelines, and destinations [citation:27]. **Best for**: organizations wanting to control and route telemetry across destinations without adding agents or collectors—accepting Cribl's commercial licensing.
+## 🛠️ Open-Source GitHub Projects
 
-- **[Sumo Logic Collector](https://www.sumologic.com/)**  
-  **Installed collector for Sumo Logic with configurable internal processes**—`collector.properties` file can be modified on existing Collectors (versions 19.182-25 and later) to configure internal processes for specific uses [citation:25]. **Key parameters**: `receiver.url` (default `https://collectors.sumologic.com`), `cpuTarget` (default -1), `json.sync.mode` (default UI), `logIngestStatus` (default Normal), `collector.debug.forceRestart` (default -1), `collector.localfile.inputType` (default nonblocking) [citation:25]. **Alert TTL**: `alerts.ttl.min` default 180 minutes before deleting alerts stored in the Collector directory [citation:25]. **Windows-specific**: `collector.winlog.maxThreads` default 16; `collector.windows.automatic.retry.events.collection` for record number reset detection [citation:25]. **Syslog**: `collector.syslog.udp.readBufferSize` default 2048 bytes; `forwarding.syslog.maxMessageSize` default 1024 bytes [citation:25]. **Multiline**: `multiline.maxCharLength` default 524288 KB [citation:25]. **Best for**: Sumo Logic customers wanting on-premises log collection with granular internal pipeline configuration—accepting that it is the collector for Sumo Logic's platform, not a general-purpose shipper.
+- **[Vector](https://github.com/vectordotdev/vector)** [![GitHub stars](https://img.shields.io/github/stars/vectordotdev/vector?style=social&color=white)](https://github.com/vectordotdev/vector/stargazers)  
+  **High-performance, end-to-end observability data pipeline**—collect, transform, and route all your logs and metrics to any vendors you want today and any other vendors you may want tomorrow. **Open source**: 100% open source—the complete source code and all features are publicly available, maintained by Datadog's Community Open Source Engineering team. **Pipeline development**: transform events with VRL (Vector Remap Language); validate with `vector validate`; test with `vector test`; inspect with `vector top` and `vector tap`. **Best for**: teams wanting a high-performance, vendor-neutral pipeline with Rust reliability and programmable transforms.
 
-## Open-Source GitHub Projects
+- **[Logstash](https://github.com/elastic/logstash)** [![GitHub stars](https://img.shields.io/github/stars/elastic/logstash?style=social&color=white)](https://github.com/elastic/logstash/stargazers)  
+  **Elastic Stack's transformation backbone**—Java-based server-side pipeline with the deepest processing catalog: Grok pattern matching, conditional branching, and hundreds of input/filter/output integrations. **Requirements**: Java 21 (bundled JDK with Adoptium Eclipse Temurin 21 LTS). **HTTP input plugin**: receives plain text, JSON, or webhook requests with SSL/TLS and configurable `response_content` for OpenTelemetry Collector compatibility. **Best for**: centralized aggregation tier for complex parsing before shipping to Elasticsearch or OpenSearch.
 
-- **[Elastic Beats](https://github.com/elastic/beats)**  
-  **Family of open-source data shippers for Elasticsearch**—install as agents on servers to send operational data to Elasticsearch [citation:26]. **Beats by data type**: **Auditbeat** for audit data, **Filebeat** for log files and journals, **Heartbeat** for availability, **Metricbeat** for metrics, **Packetbeat** for network traffic, **Winlogbeat** for Windows event logs [citation:16][citation:26]. **Deployment**: not hosted by Elastic—you deploy and manage them on your own infrastructure (on-premises servers, VMs, or containers) [citation:16]. **Serverless compatibility**: work with all Elasticsearch Serverless project types (Elasticsearch, Observability, Security projects); use the project's Elasticsearch endpoint URL and an API key for authentication [citation:16]. **Data flow**: can send data directly to Elasticsearch or through Logstash for further processing before visualizing in Kibana [citation:16][citation:26]. **Community Beats**: libbeat library (written entirely in Go) offers the API that all Beats use to ship data—you can create custom Beats for specific use cases [citation:26]. **Best for**: Elastic-centric teams wanting lightweight, purpose-built shippers for specific data types—accepting that you deploy and manage each Beat separately on your infrastructure.
+- **[Fluentd](https://github.com/fluent/fluentd)** [![GitHub stars](https://img.shields.io/github/stars/fluent/fluentd?style=social&color=white)](https://github.com/fluent/fluentd/stargazers)  
+  **CNCF-graduated unified logging tier**—Ruby- and C-based log aggregator with 1,000+ community plugins. **Configuration**: YAML-based config file with `source`, `match`, `filter`, and `system` directives; configurable global and per-plugin log levels (`@log_level`) and log rotation. **Best for**: legacy log pipelines needing Ruby ecosystem plugins and mature routing.
 
-- **[Vector](https://github.com/vectordotdev/vector)**  
-  **High-performance, end-to-end observability data pipeline**—collect, transform, and route all your logs and metrics to any vendors you want today and any other vendors you may want tomorrow [citation:29]. **Open source**: 100% open source—the complete source code and all features are publicly available [citation:29]. **Maintained by**: Datadog's Community Open Source Engineering team [citation:29]. **Pipeline development**: develop a configuration and transform events with VRL (Vector Remap Language); validate with `vector validate`; test transform behavior with `vector test`; inspect a running pipeline with `vector top` and `vector tap` [citation:29]. **Principles**: Vector is a complete platform—collects logs and metrics in one pipeline [citation:29]. **Best for**: teams wanting a high-performance, vendor-neutral pipeline with Rust reliability and programmable transforms—accepting operational ownership of the pipeline itself.
+- **[Elastic Beats](https://github.com/elastic/beats)** [![GitHub stars](https://img.shields.io/github/stars/elastic/beats?style=social&color=white)](https://github.com/elastic/beats/stargazers)  
+  **Family of open-source data shippers for Elasticsearch**—install as agents on servers to send operational data to Elasticsearch or Logstash. **Beats by data type**: **Auditbeat** (audit data), **Filebeat** (log files and journals), **Heartbeat** (availability), **Metricbeat** (metrics), **Packetbeat** (network traffic), **Winlogbeat** (Windows event logs). **Community Beats**: `libbeat` library (Go) lets you build custom Beats. **Best for**: Elastic-centric teams wanting lightweight, purpose-built shippers for specific data types.
 
-- **[Fluentd](https://github.com/fluent/fluentd)**  
-  **CNCF-graduated unified logging tier**—Ruby- and C-based log aggregator with 1,000+ community plugins [citation:18]. **Configuration**: YAML-based config file with source, match, filter, and system directives; each source element must include a `$type` object to specify the input plugin (e.g., `forward` for TCP endpoint, `http` for HTTP endpoint, `file` for file paths) [citation:18]. **Routing**: match directives route events to outputs based on tag patterns; filter elements process events before matching—a common pitfall is placing a filter after a match element, which will never work since events never go through the filter [citation:18]. **Logging**: configurable global and per-plugin log levels (`fatal`, `error`, `info`, `debug`, `trace`); `@log_level` option sets different levels per plugin; log format can be JSON or text; log rotation configurable [citation:28]. **Best for**: legacy log pipelines needing Ruby ecosystem plugins and mature routing—accepting that Fluent Bit is the modern lightweight alternative for Kubernetes.
+- **[Fluent Bit](https://github.com/fluent/fluent-bit)** [![GitHub stars](https://img.shields.io/github/stars/fluent/fluent-bit?style=social&color=white)](https://github.com/fluent/fluent-bit/stargazers)  
+  **Lightweight, CNCF-graduated log and telemetry processor**—written in C with a ~15–30 MB memory footprint and 31,300+ logs/second throughput, built for Kubernetes and edge environments. **Best for**: Kubernetes and resource-constrained environments needing ultra-fast, lightweight log collection and forwarding.
 
-- **[Logstash](https://github.com/elastic/logstash)**  
-  **Elastic Stack's transformation backbone**—Java-based server-side pipeline with the deepest processing catalog: Grok pattern matching, conditional branching, and hundreds of input/filter/output integrations [citation:20][citation:30]. **Requirements**: Java 21 (bundled JDK with Adoptium Eclipse Temurin 21 LTS); `LS_JAVA_HOME` environment variable for custom JDK [citation:30]. **HTTP input plugin**: receives plain text, JSON, or any formatted data with corresponding codec; can receive webhook requests; adds HTTP headers to each event (ECS-compatible); supports SSL/TLS with multiple certificate validation options [citation:20]. **HTTP response**: configurable `response_content` and `response_headers`—can make responses look like Elasticsearch `_bulk` responses for OpenTelemetry Collector Elasticsearch exporter compatibility [citation:20]. **Best for**: centralized aggregation tier for complex parsing before shipping to Elasticsearch or OpenSearch—accepting heavier resource footprint than Fluent Bit or Vector.
+- **[OpenTelemetry Collector](https://github.com/open-telemetry/opentelemetry-collector)** [![GitHub stars](https://img.shields.io/github/stars/open-telemetry/opentelemetry-collector?style=social&color=white)](https://github.com/open-telemetry/opentelemetry-collector/stargazers)  
+  **Vendor-neutral telemetry pipeline**—receives, processes, and exports logs, traces, and metrics over OTLP with 100+ community receivers and exporters. **Best for**: teams standardizing on OpenTelemetry for unified collection across all telemetry signals.
 
-- **[Graylog Collector](https://github.com/Graylog2/collector)**  
-  **Next-generation collector with OpAMP control and OTLP data channels**—every collector keeps two separate HTTPS connections to Graylog: a control channel built on Open Agent Management Protocol (OpAMP) and a data channel built on OpenTelemetry Protocol (OTLP) [citation:24]. **Organization**: collectors organized into **fleets** (groups sharing one configuration), with **sources** defining what to collect (file paths, journald priority, Windows Event Log, macOS unified logging) and **instances** identified by `instance_uid` [citation:24]. **Configuration push**: when you add or change a source, Graylog compiles the fleet's sources into a collector configuration and pushes it to every enrolled instance over the control channel—no restart required [citation:24]. **Status vs. health**: offline only means the collector stopped reporting; health is reported by the collector itself—an unhealthy instance reports the error and when the state last changed [citation:24]. **Supported platforms**: SUSE Linux Enterprise Server (amd64, arm64), Amazon Linux (amd64, arm64), Windows Server (amd64, 2016/2019/2022/2025) [citation:24]. **Best for**: Graylog users wanting centralized fleet management with OpAMP control and OTLP data—accepting that it is separate from Graylog Sidecar and does not share configuration or enrollment [citation:24].
+- **[Grafana Alloy](https://github.com/grafana/alloy)** [![GitHub stars](https://img.shields.io/github/stars/grafana/alloy?style=social&color=white)](https://github.com/grafana/alloy/stargazers)  
+  **OpenTelemetry Collector distribution with built-in Prometheus pipelines**—supports logs, metrics, traces, and continuous profiling with a declarative River configuration syntax. **Best for**: Grafana Stack users wanting a single, programmable agent for OTel and Prometheus telemetry.
 
-### Additional Strong Open-Source Options
+- **[syslog-ng](https://github.com/syslog-ng/syslog-ng)** [![GitHub stars](https://img.shields.io/github/stars/syslog-ng/syslog-ng?style=social&color=white)](https://github.com/syslog-ng/syslog-ng/stargazers)  
+  **High-performance, flexible log management daemon**—collects, parses, classifies, and correlates logs from syslog, files, and cloud sources with rich filtering and routing. **Best for**: enterprise Linux/Unix environments needing battle-tested syslog routing and parsing.
 
-- **Fluent Bit** — Lightweight C-based log processor with ~15–30 MB memory footprint and 31,300+ logs/second throughput—CNCF graduated. **Best for**: Kubernetes and resource-constrained environments needing lightweight log collection—accepting that metrics and traces support is more basic than OpenTelemetry Collector.
-- **OpenTelemetry Collector** — Vendor-neutral telemetry pipeline with 100+ receivers and exporters—receives logs, traces, and metrics over OTLP. **Best for**: teams wanting a unified pipeline for all telemetry signals—accepting that log-specific features may be less mature than dedicated log forwarders.
-- **Filebeat** — The most widely deployed Elastic Beat—tails log files and ships to Elasticsearch or Logstash. **Best for**: simple log file collection with minimal configuration—accepting that it is log-focused, not a general-purpose pipeline.
+- **[rsyslog](https://github.com/rsyslog/rsyslog)** [![GitHub stars](https://img.shields.io/github/stars/rsyslog/rsyslog?style=social&color=white)](https://github.com/rsyslog/rsyslog/stargazers)  
+  **Rocket-fast system for log processing**—multi-threaded syslog daemon supporting TLS, RELP, TCP, and structured JSON/CEE output to Elasticsearch, Kafka, and databases. **Best for**: high-throughput Linux system logging with minimal overhead.
+
+- **[Graylog Collector](https://github.com/Graylog2/collector)** [![GitHub stars](https://img.shields.io/github/stars/Graylog2/collector?style=social&color=white)](https://github.com/Graylog2/collector/stargazers)  
+  **Next-generation collector with OpAMP control and OTLP data channels**—maintains separate HTTPS control (OpAMP) and data (OTLP) channels to Graylog, organized into **fleets** with zero-restart configuration push. **Best for**: Graylog users wanting centralized fleet management with OpAMP control and OTLP data.
 
 **Frameworks for building custom systems**: For **purpose-built shippers for specific data types**, **Elastic Beats** provide Filebeat (logs), Metricbeat (metrics), Auditbeat (audit), Heartbeat (availability), Packetbeat (network), and Winlogbeat (Windows events)—each deployed and managed separately on your infrastructure [citation:16][citation:26]. For **a high-performance, vendor-neutral pipeline with programmable transforms**, **Vector** provides VRL, `vector validate`, `vector test`, and `vector top`/`vector tap` for debugging—100% open source and maintained by Datadog's open-source team [citation:29]. For **CNCF-graduated log aggregation with 1,000+ plugins**, **Fluentd** provides YAML-based routing and configurable logging—accepting that Fluent Bit is the modern lightweight alternative [citation:18][citation:28]. For **complex parsing and transformation**, **Logstash** offers Grok patterns, conditional branching, and hundreds of plugins—accepting heavier resource footprint [citation:20][citation:30]. For **centralized fleet management with OpAMP control**, **Graylog Collector** provides fleet-based configuration push and OTLP data channels—accepting that it is separate from Sidecar [citation:24]. **No open-source project matches Cribl Stream's 80+ integrations with Packs and visual pipeline authoring**—Cribl is a commercial platform with a free tier, not a fully open-source shipper [citation:27].
 
-## How to Contribute
+## 🤝 How to Contribute
 
 1. Fork the repo.
 2. Add/edit entries in `README.md` (follow existing format).
@@ -71,7 +90,7 @@ Contributions welcome! Open a PR to add/update entries. Keep descriptions factua
 
 Star the repo if you find it useful!
 
-## Disclaimer
+## ⚠️ Disclaimer
 
 - This is a **community-curated** list — not exhaustive and not an endorsement.
 - **Shippers vs. pipelines vs. platforms are distinct**: **Elastic Beats** are **purpose-built shippers**—each Beat handles one data type and ships to Elasticsearch or Logstash [citation:16][citation:26]. **Vector**, **Fluentd**, and **Logstash** are **pipelines**—they collect, transform, and route logs and metrics to any destination [citation:18][citation:29][citation:30]. **Cribl Stream** is a **commercial pipeline** with routing, reduction, and 80+ integrations [citation:27]. **Mezmo** and **BindPlane** are **platforms**—Mezmo for telemetry pipeline management and log analysis [citation:21], BindPlane for CLI-driven collector and configuration management [citation:22]. These solve different problems and are often combined.
@@ -86,3 +105,17 @@ Star the repo if you find it useful!
 
 **Made for platform engineers, SREs, and observability architects evaluating log and telemetry shipper infrastructure.**  
 Let's make shipper choices more open, pipeline-aware, and honestly scoped.
+
+## 📈 Star History
+
+[![Star History Chart](https://www.star-history.com/svg?repos=ishandutta2007/Awesome-Log-Telemetry-Data-Shippers&type=date&legend=top-left)](https://www.star-history.com/#ishandutta2007/Awesome-Log-Telemetry-Data-Shippers&type=date&legend=top-left)
+
+## 💖 Support
+
+Thank you for exploring **Awesome Log & Telemetry Data Shippers**! If you found this curated list helpful for your observability and telemetry pipeline architecture, please consider:
+
+- ⭐ **Starring** this repository to help others discover it
+- 🍴 **Forking** and contributing new log shippers or updates
+- 📢 **Sharing** it with your SRE, DevOps, and platform engineering teams
+
+[![Buy Me A Coffee / Sponsor](https://img.shields.io/badge/Sponsor-ishandutta2007-ea4aaa?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/ishandutta2007)
